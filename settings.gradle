@@ -1,0 +1,2 @@
+include ':app', ':posenet'
+rootProject.name = "shingeki no kyojin"
