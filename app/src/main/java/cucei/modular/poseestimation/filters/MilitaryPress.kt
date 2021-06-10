@@ -3,10 +3,7 @@ package cucei.modular.poseestimation.filters
 import android.graphics.Color
 import org.tensorflow.lite.examples.posenet.lib.BodyPart
 import org.tensorflow.lite.examples.posenet.lib.Person
-import kotlin.math.PI
-import kotlin.math.abs
-import kotlin.math.atan
-import kotlin.math.round
+import kotlin.math.*
 
 
 class MilitaryPress : ExerciseFilter {
@@ -34,10 +31,13 @@ class MilitaryPress : ExerciseFilter {
 
     private fun getAngles(punto1:List<Int>?, punto2:List<Int>?, punto3:List<Int>?): Double {
         if(punto1 != null && punto2 != null && punto3 != null) {
-            val distancia1: Double = getDistance(punto1, punto3)
-            val distancia2: Double = getDistance(punto1, punto2)
+            val distancia1: Double = getDistance(punto1, punto2)
+            val distancia2: Double = getDistance(punto1, punto3)
             val angle: Double = atan((distancia2 - distancia1) / 1 + (distancia2 * distancia1))
             var angleDegree: Double = (angle * 180) / PI
+         //   if (angleDegree <= 0){
+          //      angleDegree += 180
+          //  }
             return round(angleDegree)
         }
         return 0.00
@@ -47,15 +47,16 @@ class MilitaryPress : ExerciseFilter {
         val incrementoy:Int = punto2[1] - punto1[1]
         if (incrementoy != 0) {
             return (abs(incrementox) / abs(incrementoy)).toDouble()
+
         }
         return 0.00
     }
 
     fun leftElbowAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
-        punto2 = hashMap[BodyPart.LEFT_WRIST], punto3 = hashMap[BodyPart.LEFT_SHOULDER])
+        punto2 = hashMap[BodyPart.LEFT_SHOULDER], punto3 = hashMap[BodyPart.LEFT_WRIST])
 
     fun leftShoulderAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_SHOULDER],
-        punto2 = hashMap[BodyPart.LEFT_HIP], punto3 = hashMap[BodyPart.LEFT_ELBOW])
+        punto2 = hashMap[BodyPart.LEFT_ELBOW], punto3 = hashMap[BodyPart.LEFT_HIP])
 
     fun rightElbowAngle() = getAngles(punto1 = hashMap[BodyPart.RIGHT_ELBOW],
         punto2 = hashMap[BodyPart.RIGHT_SHOULDER], punto3 = hashMap[BodyPart.RIGHT_WRIST])
