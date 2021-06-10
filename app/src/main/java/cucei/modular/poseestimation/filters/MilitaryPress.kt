@@ -52,8 +52,8 @@ class MilitaryPress : ExerciseFilter {
         return 0.00
     }
 
-    fun leftElbowAngle() = abs(getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
-        punto2 = hashMap[BodyPart.LEFT_WRIST], punto3 = hashMap[BodyPart.LEFT_SHOULDER]) - 180)
+    fun leftElbowAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
+        punto2 = hashMap[BodyPart.LEFT_WRIST], punto3 = hashMap[BodyPart.LEFT_SHOULDER])
 
     fun leftShoulderAngle() = abs(getAngles(punto1 = hashMap[BodyPart.LEFT_SHOULDER],
         punto2 = hashMap[BodyPart.LEFT_ELBOW], punto3 = hashMap[BodyPart.LEFT_HIP]) - 180)
