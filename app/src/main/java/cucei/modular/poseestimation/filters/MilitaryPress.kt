@@ -35,9 +35,9 @@ class MilitaryPress : ExerciseFilter {
             val distancia2: Double = getDistance(punto1, punto3)
             val angle: Double = atan((distancia2 - distancia1) / 1 + (distancia2 * distancia1))
             var angleDegree: Double = (angle * 180) / PI
-         //   if (angleDegree <= 0){
-          //      angleDegree += 180
-          //  }
+            if (angleDegree <= 0){
+                angleDegree += 180
+            }
             return round(angleDegree)
         }
         return 0.00
@@ -46,17 +46,17 @@ class MilitaryPress : ExerciseFilter {
         val incrementox:Int = punto2[0] - punto1[0]
         val incrementoy:Int = punto2[1] - punto1[1]
         if (incrementoy != 0) {
-            return (abs(incrementox) / abs(incrementoy)).toDouble()
+            return (incrementox) / (incrementoy).toDouble()
 
         }
         return 0.00
     }
 
-    fun leftElbowAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
-        punto2 = hashMap[BodyPart.LEFT_SHOULDER], punto3 = hashMap[BodyPart.LEFT_WRIST])
+    fun leftElbowAngle() = abs(getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
+        punto2 = hashMap[BodyPart.LEFT_WRIST], punto3 = hashMap[BodyPart.LEFT_SHOULDER]) - 180)
 
-    fun leftShoulderAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_SHOULDER],
-        punto2 = hashMap[BodyPart.LEFT_ELBOW], punto3 = hashMap[BodyPart.LEFT_HIP])
+    fun leftShoulderAngle() = abs(getAngles(punto1 = hashMap[BodyPart.LEFT_SHOULDER],
+        punto2 = hashMap[BodyPart.LEFT_ELBOW], punto3 = hashMap[BodyPart.LEFT_HIP]) - 180)
 
     fun rightElbowAngle() = getAngles(punto1 = hashMap[BodyPart.RIGHT_ELBOW],
         punto2 = hashMap[BodyPart.RIGHT_SHOULDER], punto3 = hashMap[BodyPart.RIGHT_WRIST])
