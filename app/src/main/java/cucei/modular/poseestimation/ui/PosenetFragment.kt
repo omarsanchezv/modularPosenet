@@ -21,6 +21,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import cucei.modular.poseestimation.R
 import cucei.modular.poseestimation.filters.ExerciseFilter
+import cucei.modular.poseestimation.filters.MilitaryPress
 import cucei.modular.poseestimation.ui.dialogs.ConfirmationDialog
 import cucei.modular.poseestimation.ui.dialogs.ErrorDialog
 import cucei.modular.poseestimation.utilities.*
@@ -450,25 +451,33 @@ ActivityCompat.OnRequestPermissionsResultCallback{
                 )
             }
         }
+        filter as MilitaryPress
+        canvas.drawText(
+            "codo izq = ${filter.leftElbowAngle()}",
+            (15.0f * widthRatio),
+            (30.0f * heightRatio + bottom),
+            paint
+        )
 
-//        canvas.drawText(
-//            "Score: %.2f".format(person.score),
-//            (15.0f * widthRatio),
-//            (30.0f * heightRatio + bottom),
-//            paint
-//        )
-//        canvas.drawText(
-//            "Device: %s".format(posenet.device),
-//            (15.0f * widthRatio),
-//            (50.0f * heightRatio + bottom),
-//            paint
-//        )
-//        canvas.drawText(
-//            "Time: %.2f ms".format(posenet.lastInferenceTimeNanos * 1.0f / 1_000_000),
-//            (15.0f * widthRatio),
-//            (70.0f * heightRatio + bottom),
-//            paint
-//        )
+        canvas.drawText(
+            "codo der = ${filter.rightElbowAngle()}",
+            (15.0f * widthRatio),
+            (50.0f * heightRatio + bottom),
+            paint
+        )
+        canvas.drawText(
+            "hombro izq = ${filter.leftShoulderAngle()}",
+            (15.0f * widthRatio),
+            (70.0f * heightRatio + bottom),
+            paint
+        )
+        canvas.drawText(
+            "hombro der = ${filter.rightShoulderAngle()}",
+            (15.0f * widthRatio),
+            (90.0f * heightRatio + bottom),
+            paint
+        )
+
 
         // Draw!
         surfaceHolder!!.unlockCanvasAndPost(canvas)

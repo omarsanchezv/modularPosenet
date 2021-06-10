@@ -3,8 +3,10 @@ package cucei.modular.poseestimation.filters
 import android.graphics.Color
 import org.tensorflow.lite.examples.posenet.lib.BodyPart
 import org.tensorflow.lite.examples.posenet.lib.Person
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan
+import kotlin.math.round
 
 
 class MilitaryPress : ExerciseFilter {
@@ -17,41 +19,48 @@ class MilitaryPress : ExerciseFilter {
         Triple(BodyPart.LEFT_SHOULDER, BodyPart.LEFT_HIP,Color.RED),
         Triple(BodyPart.RIGHT_HIP, BodyPart.RIGHT_SHOULDER,Color.RED)
     )
+
+    private val hashMap :LinkedHashMap<BodyPart, List<Int>>  = LinkedHashMap()
     override fun getBodyJoints(): List<Triple<BodyPart, BodyPart, Int>> {
         return blockBodyJoints
     }
 
     override fun setFilter(person: Person) {
-        val hashMap :LinkedHashMap<BodyPart, List<Int>>  = LinkedHashMap()
+        hashMap.clear()
         person.keyPoints.forEach { keypoint ->
             hashMap[keypoint.bodyPart] = listOf(keypoint.position.x, keypoint.position.y)
         }
-
-        val leftElbowAngle:Float = getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
-            punto2 = hashMap[BodyPart.LEFT_WRIST], punto3 = hashMap[BodyPart.LEFT_SHOULDER])
-                println("Ángulo codo izquierdo:$leftElbowAngle")
-        println(hashMap)
-
-        val leftShoulderAngle:Float = getAngles(punto1 = hashMap[BodyPart.LEFT_SHOULDER],
-        punto2 = hashMap[BodyPart.LEFT_ELBOW], punto3 = hashMap[BodyPart.LEFT_HIP])
-            println("Ángulo hombro izquierdo:$leftShoulderAngle")
     }
 
-    private fun getAngles(punto1:List<Int>?, punto2:List<Int>?, punto3:List<Int>?): Float{
+    private fun getAngles(punto1:List<Int>?, punto2:List<Int>?, punto3:List<Int>?): Double {
         if(punto1 != null && punto2 != null && punto3 != null) {
-            var distancia1: Float = getDistance(punto1, punto2)
-            var distancia2: Float = getDistance(punto3, punto1)
-            var angle: Float = atan((distancia1 - distancia2) / 1 + (distancia1 * distancia2))
-            return angle
+            val distancia1: Double = getDistance(punto1, punto3)
+            val distancia2: Double = getDistance(punto1, punto2)
+            val angle: Double = atan((distancia2 - distancia1) / 1 + (distancia2 * distancia1))
+            var angleDegree: Double = (angle * 180) / PI
+            return round(angleDegree)
         }
-        return 0.0f
+        return 0.00
     }
-    private fun getDistance(punto1:List<Int>, punto2:List<Int>): Float{
+    private fun getDistance(punto1:List<Int>, punto2:List<Int>): Double {
         val incrementox:Int = punto2[0] - punto1[0]
         val incrementoy:Int = punto2[1] - punto1[1]
         if (incrementoy != 0) {
-            return (abs(incrementox) / abs(incrementoy)).toFloat()
+            return (abs(incrementox) / abs(incrementoy)).toDouble()
         }
-        return 0.0f
+        return 0.00
     }
+
+    fun leftElbowAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_ELBOW],
+        punto2 = hashMap[BodyPart.LEFT_WRIST], punto3 = hashMap[BodyPart.LEFT_SHOULDER])
+
+    fun leftShoulderAngle() = getAngles(punto1 = hashMap[BodyPart.LEFT_SHOULDER],
+        punto2 = hashMap[BodyPart.LEFT_HIP], punto3 = hashMap[BodyPart.LEFT_ELBOW])
+
+    fun rightElbowAngle() = getAngles(punto1 = hashMap[BodyPart.RIGHT_ELBOW],
+        punto2 = hashMap[BodyPart.RIGHT_SHOULDER], punto3 = hashMap[BodyPart.RIGHT_WRIST])
+
+    fun rightShoulderAngle() = getAngles(punto1 = hashMap[BodyPart.RIGHT_SHOULDER],
+        punto2 = hashMap[BodyPart.RIGHT_ELBOW], punto3 = hashMap[BodyPart.RIGHT_HIP])
+
 }
