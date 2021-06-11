@@ -18,10 +18,8 @@ import android.view.*
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import cucei.modular.poseestimation.R
-import cucei.modular.poseestimation.filters.ExerciseFilter
-import cucei.modular.poseestimation.filters.MilitaryPress
+import cucei.modular.poseestimation.filters.base.ExerciseFilter
 import cucei.modular.poseestimation.ui.dialogs.ConfirmationDialog
 import cucei.modular.poseestimation.ui.dialogs.ErrorDialog
 import cucei.modular.poseestimation.utilities.*
@@ -31,8 +29,8 @@ import java.lang.Math.abs
 import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 
-class PosenetFragment constructor(val filter: ExerciseFilter): Fragment(),
-ActivityCompat.OnRequestPermissionsResultCallback{
+class PosenetFragment constructor(val filter: ExerciseFilter) : Fragment(),
+    ActivityCompat.OnRequestPermissionsResultCallback {
 
     /** Threshold for confidence score. */
     private val minConfidence = 0.5
@@ -164,6 +162,7 @@ ActivityCompat.OnRequestPermissionsResultCallback{
         super.onDestroy()
         posenet.close()
     }
+
     private fun requestCameraPermission() {
         if (shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
             ConfirmationDialog().show(childFragmentManager, FRAGMENT_DIALOG)
@@ -239,6 +238,7 @@ ActivityCompat.OnRequestPermissionsResultCallback{
                 .show(childFragmentManager, FRAGMENT_DIALOG)
         }
     }
+
     private fun openCamera() {
         val permissionCamera = requireContext().checkPermission(
             Manifest.permission.CAMERA, Process.myPid(), Process.myUid()
@@ -260,6 +260,7 @@ ActivityCompat.OnRequestPermissionsResultCallback{
             throw RuntimeException("Interrupted while trying to lock camera opening.", e)
         }
     }
+
     private fun closeCamera() {
         if (captureSession == null) {
             return
@@ -441,7 +442,7 @@ ActivityCompat.OnRequestPermissionsResultCallback{
                 (person.keyPoints[line.first.ordinal].score > minConfidence) and
                 (person.keyPoints[line.second.ordinal].score > minConfidence)
             ) {
-                paint.color = line.third
+                paint.color = line.third.color
                 canvas.drawLine(
                     person.keyPoints[line.first.ordinal].position.x.toFloat() * widthRatio + left,
                     person.keyPoints[line.first.ordinal].position.y.toFloat() * heightRatio + top,
@@ -451,32 +452,33 @@ ActivityCompat.OnRequestPermissionsResultCallback{
                 )
             }
         }
-        filter as MilitaryPress
-        canvas.drawText(
-            "codo izq = ${filter.leftElbowAngle()}",
-            (15.0f * widthRatio),
-            (30.0f * heightRatio + bottom),
-            paint
-        )
-
-        canvas.drawText(
-            "codo der = ${filter.rightElbowAngle()}",
-            (15.0f * widthRatio),
-            (50.0f * heightRatio + bottom),
-            paint
-        )
-        canvas.drawText(
-            "hombro izq = ${filter.leftShoulderAngle()}",
-            (15.0f * widthRatio),
-            (70.0f * heightRatio + bottom),
-            paint
-        )
-        canvas.drawText(
-            "hombro der = ${filter.rightShoulderAngle()}",
-            (15.0f * widthRatio),
-            (90.0f * heightRatio + bottom),
-            paint
-        )
+        //TODO this has to be removed after checking
+//        filter as MilitaryPress
+//        canvas.drawText(
+//            "codo izq = ${filter.leftElbowAngle()}",
+//            (15.0f * widthRatio),
+//            (30.0f * heightRatio + bottom),
+//            paint
+//        )
+//
+//        canvas.drawText(
+//            "codo der = ${filter.rightElbowAngle()}",
+//            (15.0f * widthRatio),
+//            (50.0f * heightRatio + bottom),
+//            paint
+//        )
+//        canvas.drawText(
+//            "hombro izq = ${filter.leftShoulderAngle()}",
+//            (15.0f * widthRatio),
+//            (70.0f * heightRatio + bottom),
+//            paint
+//        )
+//        canvas.drawText(
+//            "hombro der = ${filter.rightShoulderAngle()}",
+//            (15.0f * widthRatio),
+//            (90.0f * heightRatio + bottom),
+//            paint
+//        )
 
 
         // Draw!
@@ -564,7 +566,9 @@ ActivityCompat.OnRequestPermissionsResultCallback{
     }
 
     private fun showToast(text: String) {
-        activity?.runOnUiThread { Toast.makeText(requireActivity(), text, Toast.LENGTH_SHORT).show() }
+        activity?.runOnUiThread {
+            Toast.makeText(requireActivity(), text, Toast.LENGTH_SHORT).show()
+        }
     }
 
     companion object {
@@ -580,6 +584,7 @@ ActivityCompat.OnRequestPermissionsResultCallback{
             ORIENTATIONS.append(Surface.ROTATION_180, 270)
             ORIENTATIONS.append(Surface.ROTATION_270, 180)
         }
+
         private const val TAG = "PosenetFragment"
     }
 }
