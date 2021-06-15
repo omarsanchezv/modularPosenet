@@ -105,7 +105,7 @@ class PosenetFragment constructor(val filter: ExerciseFilter) : Fragment(),
     /** Abstract interface to someone holding a display surface.    */
     private var surfaceHolder: SurfaceHolder? = null
 
-    private val selectedCamera: CameraType = FrontCamera()
+    private val selectedCamera: CameraType = SelfieCamera()
 
     private val stateCallback = object : CameraDevice.StateCallback() {
 

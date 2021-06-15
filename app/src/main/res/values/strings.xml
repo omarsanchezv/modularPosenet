@@ -2,4 +2,16 @@
     <string name="app_name">Proyecto modular</string>
     <string name="request_permission" translation_description="Request camera permission [CHAR_LIMIT=40]">This app needs camera permission.</string>
     <string name="camera_error" translation_description="Error regarding camera support[CHAR_LIMIT=40]">This device doesn\'t support Camera2 API.</string>
+    <string name="instructions">
+        La aplicación muestra una linea en el brazo y antebrazo tanto del lado izquierdo como del derecho. \n
+Por medio de estas lineas la aplicación puede saber la angulatura con la que estas trabajando el ejercicio \n
+y por lo tanto, dar un feedback de si el ejercicio se esta ejecutando de manera correcta o no.\n
+Linea verde = Posición segura\n
+Linea roja = Posición riesgosa\n
+-La linea del antebrazo corresponde al ángulo del codo, si la linea se muestra en rojo\n
+requieres flexionar o extender el codo hasta que la linea se ponga en verde.\n
+-La linea del brazo corresponde al ángulo del hombro, si la linea se muestra en rojo, requieres bajar\n
+o subir los codos hasta que la linea se ponga verde.\n
+Nota: Se recomienda mantener los codos ligeramente adelante de los hombros para reducir la tensión que se\n
+genera en el manguito rotador.</string>
 </resources>

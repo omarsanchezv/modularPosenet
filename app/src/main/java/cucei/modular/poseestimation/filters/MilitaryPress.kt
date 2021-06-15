@@ -41,7 +41,7 @@ class MilitaryPress : ExerciseFilter {
     private fun addLeftForearm(model: MilitaryPressModel): Triple<BodyPart, BodyPart, ColorStatus> {
         return Triple(
             BodyPart.LEFT_WRIST, BodyPart.LEFT_ELBOW,
-            if (model.leftElbowAngle() > 45) {
+            if (model.leftElbowAngle() > 65) {
                 ColorStatus.SECURE
             } else {
                 ColorStatus.DANGER
@@ -52,7 +52,7 @@ class MilitaryPress : ExerciseFilter {
     private fun addLeftBicep(model: MilitaryPressModel): Triple<BodyPart, BodyPart, ColorStatus> {
         return Triple(
             BodyPart.LEFT_ELBOW, BodyPart.LEFT_SHOULDER,
-            if (model.leftShoulderAngle() > 45) {
+            if (model.leftShoulderAngle() > 80) {
                 ColorStatus.SECURE
             } else {
                 ColorStatus.DANGER
@@ -63,7 +63,7 @@ class MilitaryPress : ExerciseFilter {
     private fun addRightForearm(model: MilitaryPressModel): Triple<BodyPart, BodyPart, ColorStatus> {
         return Triple(
             BodyPart.RIGHT_ELBOW, BodyPart.RIGHT_WRIST,
-            if (model.rightElbowAngle() > 45) {
+            if (model.rightElbowAngle() > 65) {
                 ColorStatus.SECURE
             } else {
                 ColorStatus.DANGER
@@ -74,7 +74,7 @@ class MilitaryPress : ExerciseFilter {
     private fun addRightBicep(model: MilitaryPressModel): Triple<BodyPart, BodyPart, ColorStatus> {
         return Triple(
             BodyPart.RIGHT_SHOULDER, BodyPart.RIGHT_ELBOW,
-            if (model.rightShoulderAngle() > 45) {
+            if (model.rightShoulderAngle() > 80) {
                 ColorStatus.SECURE
             } else {
                 ColorStatus.DANGER
