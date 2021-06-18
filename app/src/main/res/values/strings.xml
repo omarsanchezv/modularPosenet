@@ -14,4 +14,7 @@ requieres flexionar o extender el codo hasta que la linea se ponga en verde.\n
 o subir los codos hasta que la linea se ponga verde.\n
 Nota: Se recomienda mantener los codos ligeramente adelante de los hombros para reducir la tensión que se\n
 genera en el manguito rotador.</string>
+    <string name="help">Help</string>
+    <string name="ok">ok</string>
+    <string name="instructions_title">Instructions</string>
 </resources>
