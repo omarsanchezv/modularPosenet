@@ -105,7 +105,7 @@ class PosenetFragment constructor(val filter: ExerciseFilter) : Fragment(),
     /** Abstract interface to someone holding a display surface.    */
     private var surfaceHolder: SurfaceHolder? = null
 
-    private val selectedCamera: CameraType = SelfieCamera()
+    private val selectedCamera: CameraType = FrontCamera()
 
     private val stateCallback = object : CameraDevice.StateCallback() {
 
@@ -428,14 +428,14 @@ class PosenetFragment constructor(val filter: ExerciseFilter) : Fragment(),
         val heightRatio = screenHeight.toFloat() / MODEL_HEIGHT
 
         // Draw key points over the image.
-        for (keyPoint in person.keyPoints) {
-            if (keyPoint.score > minConfidence) {
-                val position = keyPoint.position
-                val adjustedX: Float = position.x.toFloat() * widthRatio + left
-                val adjustedY: Float = position.y.toFloat() * heightRatio + top
-                canvas.drawCircle(adjustedX, adjustedY, circleRadius, paint)
-            }
-        }
+//        for (keyPoint in person.keyPoints) {
+//            if (keyPoint.score > minConfidence) {
+//                val position = keyPoint.position
+//                val adjustedX: Float = position.x.toFloat() * widthRatio + left
+//                val adjustedY: Float = position.y.toFloat() * heightRatio + top
+//                canvas.drawCircle(adjustedX, adjustedY, circleRadius, paint)
+//            }
+//        }
 
         for (line in filter.getBodyJoints()) {
             if (
